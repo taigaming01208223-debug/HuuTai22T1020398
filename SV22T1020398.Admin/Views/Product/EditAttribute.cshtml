@@ -1,0 +1,118 @@
+﻿@model SV22T1020398.Models.Catalog.ProductAttribute
+@{
+    ViewBag.Title = Model.AttributeID == 0 ? "Thêm thuộc tính" : "Cập nhật thuộc tính";
+}
+
+@section PageToolBar {
+    <div class="d-flex gap-2">
+        <button type="submit" form="formEdit" class="btn btn-primary shadow-sm">
+            <i class="bi bi-save2-fill me-1"></i> Lưu dữ liệu
+        </button>
+        <a href="~/Product/Edit/@Model.ProductID#attributes" class="btn btn-outline-secondary shadow-sm">
+            <i class="bi bi-arrow-return-left me-1"></i> Quay lại
+        </a>
+    </div>
+}
+
+<div class="container-fluid fade-in">
+    <div class="row">
+        <div class="col-lg-8 offset-lg-2">
+            <div class="card border-0 shadow-lg mt-3">
+                <div class="card-header bg-success text-white py-3">
+                    <h5 class="card-title mb-0">
+                        <i class="bi bi-pencil-square me-2"></i>
+                        Thông tin chi tiết thuộc tính
+                    </h5>
+                </div>
+                
+                <div class="card-body p-4">
+                    <form id="formEdit" action="~/Product/SaveAttribute" method="post" class="needs-validation">
+                        
+                        <input type="hidden" name="@nameof(Model.ProductID)" value="@Model.ProductID" />
+                        <input type="hidden" name="@nameof(Model.AttributeID)" value="@Model.AttributeID" />
+
+                        <div class="mb-4">
+                            <label class="form-label fw-bold text-secondary">Tên thuộc tính</label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-light"><i class="bi bi-tag text-success"></i></span>
+                                <input type="text"
+                                       name="@nameof(Model.AttributeName)"
+                                       value="@Model.AttributeName"
+                                       class="form-control form-control-lg border-start-0"
+                                       placeholder="Ví dụ: Màu sắc, Kích thước..."
+                                       required autofocus />
+                            </div>
+                            @Html.ValidationMessage(nameof(Model.AttributeName), "", new { @class = "text-danger small mt-1 d-block" })
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label fw-bold text-secondary">Giá trị hiển thị</label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-light"><i class="bi bi-info-circle text-success"></i></span>
+                                <input type="text"
+                                       name="@nameof(Model.AttributeValue)"
+                                       value="@Model.AttributeValue"
+                                       class="form-control form-control-lg border-start-0"
+                                       placeholder="Ví dụ: Đỏ, XL, 500g..."
+                                       required />
+                            </div>
+                            @Html.ValidationMessage(nameof(Model.AttributeValue), "", new { @class = "text-danger small mt-1 d-block" })
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-4">
+                                <label class="form-label fw-bold text-secondary">Thứ tự hiển thị</label>
+                                <div class="input-group">
+                                    <span class="input-group-text bg-light"><i class="bi bi-sort-numeric-down text-success"></i></span>
+                                    <input type="number"
+                                           name="@nameof(Model.DisplayOrder)"
+                                           value="@Model.DisplayOrder"
+                                           class="form-control form-control-lg border-start-0"
+                                           min="1" />
+                                </div>
+                            </div>
+                            
+                            <div class="col-md-6 mb-4 d-flex align-items-center">
+                                <small class="text-muted italic mt-3">
+                                    <i class="bi bi-lightbulb me-1"></i> Thứ tự nhỏ hơn sẽ hiển thị trước.
+                                </small>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                
+                <div class="card-footer bg-light text-end py-3">
+                    <span class="text-muted small">Vui lòng kiểm tra kỹ thông tin trước khi lưu.</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    /* Hiệu ứng mờ dần khi load trang */
+    .fade-in {
+        animation: fadeIn 0.5s ease-in;
+    }
+    @@keyframes fadeIn {
+        from { opacity: 0; transform: translateY(10px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Bo tròn các ô nhập liệu và group */
+    .input-group-text {
+        border-radius: 8px 0 0 8px !important;
+    }
+    .form-control {
+        border-radius: 0 8px 8px 0 !important;
+    }
+    .card {
+        border-radius: 12px;
+        overflow: hidden;
+    }
+    /* Hiệu ứng focus chuyên nghiệp */
+    .form-control:focus {
+        border-color: #28a745;
+        box-shadow: 0 0 0 0.25 sour-color(rgba(40, 167, 69, 0.25));
+    }
+</style>

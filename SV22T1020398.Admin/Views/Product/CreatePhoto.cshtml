@@ -1,0 +1,102 @@
+﻿@{
+    ViewBag.Title = "Bổ sung ảnh";
+    var productId = ViewBag.ProductID;
+}
+
+<style>
+    /* Tùy chỉnh nhẹ để giao diện sang trọng hơn */
+    .upload-card {
+        border: none;
+        border-radius: 15px;
+        background: #ffffff;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+    }
+
+    .file-drop-area {
+        border: 2px dashed #dee2e6;
+        border-radius: 10px;
+        padding: 30px;
+        transition: 0.3s;
+        text-align: center;
+        background-color: #f8f9fa;
+    }
+
+        .file-drop-area:hover {
+            border-color: #0d6efd;
+            background-color: #f1f7ff;
+        }
+
+    .btn-save {
+        padding: 10px 30px;
+        border-radius: 8px;
+        font-weight: 600;
+    }
+</style>
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-6 col-md-8">
+            
+            <div class="mb-4">
+                <a href="/Product/Edit/@productId" class="text-decoration-none text-muted">
+                    <i class="fas fa-arrow-left me-1"></i> Quay lại chi tiết sản phẩm
+                </a>
+            </div>
+
+            <div class="card upload-card">
+                <div class="card-body p-5">
+                    <div class="text-center mb-4">
+                        <div class="icon-box mb-3">
+                            <i class="fas fa-images fa-3x text-primary"></i>
+                        </div>
+                        <h3 class="fw-bold">Thêm hình ảnh mới</h3>
+                        <p class="text-muted">Tải lên hình ảnh chất lượng cao để sản phẩm nổi bật hơn</p>
+                    </div>
+
+                    <form action="/Product/CreatePhoto/@productId" method="post" enctype="multipart/form-data">
+                        
+                        <div class="mb-4">
+                            <label class="form-label d-block fw-semibold">Hình ảnh sản phẩm</label>
+                            <div class="file-drop-area">
+                                <i class="fas fa-cloud-upload-alt mb-2 text-secondary"></i>
+                                <input type="file" name="fileUpload" class="form-control" required />
+                                <small class="text-muted d-block mt-1">Định dạng: JPG, PNG, WebP (Tối đa 5MB)</small>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Ghi chú ảnh</label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-light border-end-0"><i class="fas fa-pen"></i></span>
+                                <input type="text" name="Description" class="form-control border-start-0 ps-0" placeholder="Ví dụ: Mặt trước, Cận cảnh chất liệu..." />
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-semibold">Thứ tự hiển thị</label>
+                                <input type="number" name="DisplayOrder" class="form-control" value="1" min="1" />
+                            </div>
+                            
+                            <div class="col-md-6 mb-3 d-flex align-items-end">
+                                <div class="form-check form-switch mb-2">
+                                    <input type="checkbox" name="IsHidden" class="form-check-input" value="true" id="isHidden">
+                                    <label class="form-check-label fw-semibold" for="isHidden">Tạm ẩn ảnh</label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <hr class="my-4 opacity-50">
+
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-primary btn-save shadow-sm">
+                                <i class="fas fa-save me-2"></i>Cập nhật ảnh
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>

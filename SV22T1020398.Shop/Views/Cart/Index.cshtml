@@ -1,0 +1,111 @@
+﻿@model List<SV22T1020398.Shop.Models.CartItem>
+@{
+    ViewData["Title"] = "Giỏ hàng của bạn";
+}
+
+<div class="container mt-5">
+    <h3 class="mb-4 text-secondary"><i class="fa fa-shopping-cart"></i> Giỏ hàng của bạn</h3>
+    <hr />
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success">@TempData["SuccessMessage"]</div>
+    }
+
+    @if (Model == null || Model.Count == 0)
+    {
+        <div class="text-center py-5">
+            <div class="mb-4">
+                <i class="fa fa-shopping-basket fa-4x text-muted"></i>
+            </div>
+            <h4 class="text-muted">Giỏ hàng của bạn đang trống!</h4>
+            <p class="text-muted">Hãy quay lại trang sản phẩm để chọn cho mình những món hàng ưng ý nhé.</p>
+            <a href="/Product" class="btn btn-primary px-4 mt-2">
+                <i class="fa fa-arrow-left"></i> Tiếp tục mua sắm
+            </a>
+        </div>
+    }
+    else
+    {
+        <div class="row">
+            <div class="col-lg-9">
+                <div class="table-responsive bg-white p-3 shadow-sm rounded">
+                    <table class="table table-hover align-middle">
+                        <thead class="table-light">
+                            <tr>
+                                <th style="width: 100px;">Ảnh</th>
+                                <th>Tên sản phẩm</th>
+                                <th>Đơn giá</th>
+                                <th style="width: 120px;">Số lượng</th>
+                                <th>Thành tiền</th>
+                                <th style="width: 50px;"></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in Model)
+                            {
+                                <tr>
+                                    <td>
+                                        <img src="~/images/products/@item.Photo" class="img-thumbnail" style="width: 80px; height: 80px; object-fit: contain;" alt="@item.ProductName" onerror="this.src='/images/products/noproduct.png'">
+                                    </td>
+                                    <td>
+                                        <h6 class="mb-0">@item.ProductName</h6>
+                                    </td>
+                                    <td>@item.Price.ToString("N0") đ</td>
+                                    <td>
+                                        <form action="/Cart/UpdateQuantity" method="post" class="d-flex align-items-center">
+                                            <input type="hidden" name="productID" value="@item.ProductID" />
+                                            <input type="number" name="quantity" value="@item.Quantity" min="1" class="form-control form-control-sm text-center me-2" style="width: 70px;" />
+                                            <button type="submit" class="btn btn-sm btn-outline-primary" title="Cập nhật">
+                                                <i class="fa fa-sync-alt"></i>
+                                            </button>
+                                        </form>
+                                    </td>
+                                    <td class="fw-bold text-danger">@item.TotalPrice.ToString("N0") đ</td>
+                                    <td>
+                                        <a href="/Cart/RemoveFromCart/@item.ProductID" class="btn btn-sm btn-outline-danger" title="Xóa khỏi giỏ" onclick="return confirm('Bạn có chắc chắn muốn xóa sản phẩm này?')">
+                                            <i class="fa fa-trash-alt"></i>
+                                        </a>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+
+                <a href="/Product" class="btn btn-outline-secondary mt-3">
+                    <i class="fa fa-arrow-left"></i> Tiếp tục mua hàng
+                </a>
+            </div>
+
+            <div class="col-lg-3">
+                <div class="card shadow-sm border-0">
+                    <div class="card-body">
+                        <h5 class="card-title fw-bold text-dark mb-3">Tóm tắt đơn hàng</h5>
+                        <div class="d-flex justify-content-between mb-2">
+                            <span>Tạm tính:</span>
+                            <span>@Model.Sum(x => x.TotalPrice).ToString("N0") đ</span>
+                        </div>
+                        <div class="d-flex justify-content-between mb-3">
+                            <span>Phí vận chuyển:</span>
+                            <span class="text-success">Miễn phí</span>
+                        </div>
+                        <hr />
+                        <div class="d-flex justify-content-between mb-4">
+                            <span class="fw-bold">Tổng cộng:</span>
+                            <span class="fw-bold text-danger fs-5">@Model.Sum(x => x.TotalPrice).ToString("N0") đ</span>
+                        </div>
+                        <form action="/Cart/Checkout" method="post">
+                            @Html.AntiForgeryToken()
+                            <button type="submit" class="btn btn-danger w-100 py-2 fw-bold" onclick="return confirm('Bạn có chắc chắn muốn đặt mua đơn hàng này không?')">
+                                <a href="/Cart/Checkout" class="btn btn-danger w-100 py-2 fw-bold">
+                                    TIẾN HÀNH ĐẶT HÀNG <i class="fa fa-arrow-right ms-1"></i>
+                                </a>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+</div>

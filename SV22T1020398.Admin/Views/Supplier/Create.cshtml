@@ -1,0 +1,65 @@
+﻿@model SV22T1020398.Models.Partner.Supplier
+@{
+    Layout = null;
+}
+
+<form asp-controller="Supplier" asp-action="Create" method="post">
+    @Html.AntiForgeryToken()
+
+    <div class="modal-body">
+        <div class="form-group mb-3">
+            <label asp-for="SupplierName" class="control-label font-weight-bold">Tên nhà cung cấp</label>
+            <input asp-for="SupplierName" class="form-control" placeholder="Nhập tên nhà cung cấp..." />
+            <span asp-validation-for="SupplierName" class="text-danger small"></span>
+        </div>
+
+        <div class="row">
+            <div class="col-md-6 mb-3">
+                <label asp-for="ContactName" class="control-label font-weight-bold">Tên giao dịch</label>
+                <input asp-for="ContactName" class="form-control" placeholder="Người liên hệ..." />
+                <span asp-validation-for="ContactName" class="text-danger small"></span>
+            </div>
+            <div class="col-md-6 mb-3">
+                <label asp-for="Phone" class="control-label font-weight-bold">Điện thoại</label>
+                <input asp-for="Phone" class="form-control" placeholder="Số điện thoại..." />
+                <span asp-validation-for="Phone" class="text-danger small"></span>
+            </div>
+        </div>
+
+        <div class="form-group mb-3">
+            <label asp-for="Email" class="control-label font-weight-bold">Email</label>
+            <input asp-for="Email" type="email" class="form-control" placeholder="example@gmail.com" />
+            <span asp-validation-for="Email" class="text-danger small"></span>
+        </div>
+
+        <div class="form-group mb-3">
+            <label asp-for="Address" class="control-label font-weight-bold">Địa chỉ</label>
+            <input asp-for="Address" class="form-control" placeholder="Số nhà, tên đường..." />
+            <span asp-validation-for="Address" class="text-danger small"></span>
+        </div>
+
+        <div class="form-group mb-3">
+            <label asp-for="Province" class="control-label font-weight-bold">Tỉnh/Thành phố</label>
+            <select asp-for="Province" class="form-control">
+                <option value="">-- Chọn Tỉnh/Thành --</option>
+                @if (ViewBag.Provinces != null)
+                {
+                    foreach (var p in (List<SV22T1020398.Models.DataDictionary.Province>)ViewBag.Provinces)
+                    {
+                        <option value="@p.ProvinceName">@p.ProvinceName</option>
+                    }
+                }
+            </select>
+            <span asp-validation-for="Province" class="text-danger small"></span>
+        </div>
+    </div>
+
+    <div class="modal-footer bg-light">
+        <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">
+            <i class="fas fa-times"></i> Hủy
+        </button>
+        <button type="submit" class="btn btn-primary btn-sm">
+            <i class="fas fa-save"></i> Thêm mới
+        </button>
+    </div>
+</form>

@@ -1,0 +1,81 @@
+﻿@model List<SV22T1020398.Shop.Models.CartItem>
+@{
+    ViewData["Title"] = "Xác nhận đặt hàng";
+}
+
+<div class="container mt-5">
+    <h3 class="mb-4 text-secondary"><i class="fa fa-clipboard-check"></i> Xác nhận thông tin đặt hàng</h3>
+    <hr />
+
+    <div class="row">
+        <div class="col-md-7">
+            <div class="bg-white p-4 shadow-sm rounded">
+                <h5 class="fw-bold mb-4 text-primary">Thông tin người nhận hàng</h5>
+                <form action="/Cart/PlaceOrder" method="post">
+                    @Html.AntiForgeryToken()
+
+                    <div asp-validation-summary="All" class="text-danger mb-3"></div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Họ và tên người nhận</label>
+                        <input type="text" name="receiverName" class="form-control" value="@ViewBag.CustomerName" required />
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Số điện thoại</label>
+                        <input type="text" name="receiverPhone" class="form-control" value="@ViewBag.Phone" required />
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Địa chỉ nhận hàng</label>
+                        <textarea name="receiverAddress" class="form-control" rows="3" required>@ViewBag.Address</textarea>
+                    </div>
+
+                    <hr class="my-4" />
+
+                    <form asp-controller="Cart" asp-action="PlaceOrder" method="post">
+                        @Html.AntiForgeryToken()
+
+                        <button type="submit" class="btn btn-success w-100">Xác nhận đặt hàng</button>
+                    </form>
+                    <a href="/Cart" class="btn btn-outline-secondary w-100 mt-2">Quay lại giỏ hàng</a>
+                </form>
+            </div>
+        </div>
+
+        <div class="col-md-5">
+            <div class="bg-white p-4 shadow-sm rounded">
+                <h5 class="fw-bold mb-4">Đơn hàng của bạn (@Model.Count)</h5>
+                <div class="table-responsive">
+                    <table class="table align-middle">
+                        <tbody>
+                            @foreach (var item in Model)
+                            {
+                                <tr>
+                                    <td>
+                                        <img src="~/images/products/@item.Photo" style="width: 50px; height: 50px; object-fit: contain;" onerror="this.src='/images/products/noproduct.png'">
+                                    </td>
+                                    <td>
+                                        <div class="small fw-bold">@item.ProductName</div>
+                                        <div class="small text-muted">SL: @item.Quantity</div>
+                                    </td>
+                                    <td class="text-end text-danger fw-bold">
+                                        @item.TotalPrice.ToString("N0") đ
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                        <tfoot>
+                            <tr>
+                                <td colspan="2" class="fw-bold fs-5">Tổng thanh toán:</td>
+                                <td class="text-end text-danger fw-bold fs-5">
+                                    @Model.Sum(x => x.TotalPrice).ToString("N0") đ
+                                </td>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

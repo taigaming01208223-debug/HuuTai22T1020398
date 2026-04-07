@@ -1,0 +1,90 @@
+﻿@model SV22T1020398.Shop.Models.OrderDetailHistoryViewModel
+@{
+    ViewData["Title"] = "Chi tiết đơn hàng #" + Model.OrderID;
+
+    string statusName = Model.Status switch { 1 => "Vừa đặt", 2 => "Đã duyệt", 3 => "Đang giao", 4 => "Đã hoàn thành", -1 => "Đã hủy", _ => "Không rõ" };
+    string badgeClass = Model.Status switch { 1 => "bg-warning text-dark", 2 => "bg-primary", 3 => "bg-info text-dark", 4 => "bg-success", -1 => "bg-danger", _ => "bg-secondary" };
+}
+
+<div class="container mt-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h3 class="text-secondary"><i class="fa fa-file-invoice"></i> Chi tiết đơn hàng #@Model.OrderID</h3>
+        <a href="/Order/History" class="btn btn-outline-secondary">
+            <i class="fa fa-arrow-left"></i> Quay lại lịch sử
+        </a>
+    </div>
+    <hr />
+
+    <div class="row g-4">
+        <div class="col-md-5">
+            <div class="card shadow-sm border-0 mb-4">
+                <div class="card-body">
+                    <h5 class="card-title fw-bold text-primary mb-3"><i class="fa fa-user"></i> Thông tin giao hàng</h5>
+                    <p class="mb-2"><strong>Người nhận:</strong> @Model.CustomerName</p>
+                    <p class="mb-2"><strong>Số điện thoại:</strong> @Model.Phone</p>
+                    <p class="mb-2"><strong>Địa chỉ nhận:</strong> @Model.Address</p>
+                </div>
+            </div>
+
+            <div class="card shadow-sm border-0">
+                <div class="card-body">
+                    <h5 class="card-title fw-bold text-success mb-3"><i class="fa fa-info-circle"></i> Trạng thái & Xử lý</h5>
+                    <p class="mb-2"><strong>Thời gian đặt:</strong> @Model.OrderTime.ToString("dd/MM/yyyy HH:mm")</p>
+                    <p class="mb-2">
+                        <strong>Trạng thái:</strong>
+                        <span class="badge @badgeClass fs-6">@statusName</span>
+                    </p>
+                    <p class="mb-2"><strong>Nhân viên duyệt:</strong> @Model.EmployeeName</p>
+                    <p class="mb-3"><strong>Đơn vị vận chuyển:</strong> @Model.ShipperName</p>
+
+                    @if (Model.Status == 1)
+                    {
+                        <hr />
+                        <a href="/Order/Cancel/@Model.OrderID" class="btn btn-danger w-100 fw-bold" onclick="return confirm('Bạn có chắc chắn muốn hủy đơn hàng này không?')">
+                            <i class="fa fa-times-circle"></i> HỦY ĐƠN HÀNG
+                        </a>
+                    }
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-7">
+            <div class="bg-white p-4 shadow-sm rounded">
+                <h5 class="fw-bold mb-3 text-secondary"><i class="fa fa-shopping-bag"></i> Sản phẩm đã đặt</h5>
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle">
+                        <thead class="table-light">
+                            <tr>
+                                <th style="width: 60px;">Ảnh</th>
+                                <th>Tên sản phẩm</th>
+                                <th style="min-width: 100px; white-space: nowrap;">Giá</th>
+                                <th style="width: 50px;">SL</th>
+                                <th style="min-width: 120px; white-space: nowrap;">Thành tiền</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in Model.Items)
+                            {
+                                <tr>
+                                    <td>
+                                        <img src="~/images/products/@item.Photo" class="img-thumbnail" style="width: 50px; height: 50px; object-fit: contain;" onerror="this.src='/images/products/noproduct.png'">
+                                    </td>
+                                    <td class="small fw-bold">@item.ProductName</td>
+                                    <td style="white-space: nowrap;">@item.SalePrice.ToString("N0") đ</td>
+                                    <td>@item.Quantity</td>
+                                    <td class="fw-bold text-danger" style="white-space: nowrap;">@item.TotalPrice.ToString("N0") đ</td>
+                                </tr>
+                            }
+                        </tbody>
+                        <tfoot>
+                            <tr class="table-light">
+                                <td colspan="4" class="text-end fw-bold fs-6">Tổng cộng thanh toán:</td>
+                                <td class="fw-bold text-danger fs-5" style="white-space: nowrap;">@Model.Items.Sum(x => x.TotalPrice).ToString("N0") đ</td>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

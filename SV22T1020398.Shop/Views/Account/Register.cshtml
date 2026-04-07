@@ -1,0 +1,146 @@
+﻿@{
+    ViewData["Title"] = "Đăng ký";
+    Layout = "~/Views/Shared/_LoginLayout.cshtml";
+}
+
+@model SV22T1020398.Shop.Models.RegisterViewModel
+
+<style>
+    /* CSS tinh chỉnh cho form gọn đẹp */
+    .register-card {
+        border-radius: 12px;
+        border: 1px solid #eaeaea;
+        max-width: 500px; /* Khống chế độ rộng vừa phải, không bị bè ngang */
+        margin: auto;
+    }
+    .form-label {
+        font-size: 0.9rem;
+        margin-bottom: 0.4rem;
+    }
+    .form-control, .form-select {
+        border-radius: 8px;
+        padding: 10px 14px;
+        font-size: 0.95rem;
+        border: 1px solid #d1d5db;
+        transition: all 0.2s ease;
+    }
+    .form-control:focus, .form-select:focus {
+        border-color: #28a745;
+        box-shadow: 0 0 0 3px rgba(40, 167, 69, 0.15);
+    }
+    .btn-submit {
+        border-radius: 8px;
+        padding: 12px;
+        font-size: 1rem;
+        transition: background-color 0.2s ease;
+    }
+</style>
+
+<div class="row justify-content-center align-items-center w-100 py-4">
+    <div class="col-12 col-sm-10 col-md-8 col-lg-6">
+        
+        <div class="card register-card shadow-sm border-0">
+            <div class="card-body p-4 p-sm-5">
+                
+                <div class="text-center mb-4">
+                    <a href="/" class="fs-3 fw-bold text-decoration-none text-success">Shop HuuTai</a>
+                    <h5 class="text-muted mt-2" style="font-size: 1.1rem;">Tạo tài khoản mới</h5>
+                </div>
+
+                <form asp-action="Register" method="post">
+                    @Html.AntiForgeryToken()
+                    
+                    <div asp-validation-summary="ModelOnly" class="text-danger mb-3 small"></div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-bold text-secondary">Họ và tên</label>
+                        <input asp-for="CustomerName" class="form-control" placeholder="Nguyễn Văn A" required />
+                        <span asp-validation-for="CustomerName" class="text-danger small"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-bold text-secondary">Email</label>
+                        <input asp-for="Email" type="email" class="form-control" placeholder="email@example.com" required />
+                        <span asp-validation-for="Email" class="text-danger small"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-bold text-secondary">Số điện thoại</label>
+                        <input asp-for="Phone" class="form-control" placeholder="VD: 0953xxxxxxx" required />
+                        <span asp-validation-for="Phone" class="text-danger small"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-bold text-secondary">Địa chỉ cụ thể</label>
+                        <input id="detailAddress" class="form-control" placeholder="Số nhà, tên đường..." required />
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-bold text-secondary">Tỉnh / Thành phố</label>
+                        <select id="provinceSelect" class="form-select" required>
+                            <option value="">-- Chọn Tỉnh --</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-bold text-secondary">Mật khẩu</label>
+                        <input asp-for="Password" type="password" class="form-control" placeholder="Nhập mật khẩu" required />
+                        <span asp-validation-for="Password" class="text-danger small"></span>
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label fw-bold text-secondary">Xác nhận mật khẩu</label>
+                        <input asp-for="ConfirmPassword" type="password" class="form-control" placeholder="Nhập lại mật khẩu" required />
+                        <span asp-validation-for="ConfirmPassword" class="text-danger small"></span>
+                    </div>
+
+                    <input type="hidden" asp-for="Address" id="fullAddress" />
+
+                    <button class="btn btn-success btn-submit w-100 fw-bold text-uppercase" type="submit">Đăng ký</button>
+                    
+                    <div class="text-center mt-4">
+                        <span class="text-muted small">Đã có tài khoản?</span>
+                        <a href="/Account/Login" class="text-decoration-none fw-bold text-success ms-1 small">Đăng nhập tại đây</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+
+    <script>
+        const provinces = [
+            "An Giang", "Bà Rịa - Vũng Tàu", "Bắc Giang", "Bắc Kạn", "Bạc Liêu", "Bắc Ninh", "Bến Tre", "Bình Định", "Bình Dương", "Bình Phước", "Bình Thuận", "Cà Mau", "Cần Thơ", "Cao Bằng", "Đà Nẵng", "Đắk Lắk", "Đắk Nông", "Điện Biên", "Đồng Nai", "Đồng Tháp", "Gia Lai", "Hà Giang", "Hà Nam", "Hà Nội", "Hà Tĩnh", "Hải Dương", "Hải Phòng", "Hậu Giang", "Hòa Bình", "Hưng Yên", "Khánh Hòa", "Kiên Giang", "Kon Tum", "Lai Châu", "Lâm Đồng", "Lạng Sơn", "Lào Cai", "Long An", "Nam Định", "Nghệ An", "Ninh Bình", "Ninh Thuận", "Phú Thọ", "Phú Yên", "Quảng Bình", "Quảng Nam", "Quảng Ngãi", "Quảng Ninh", "Quảng Trị", "Sóc Trăng", "Sơn La", "Tây Ninh", "Thái Bình", "Thái Nguyên", "Thanh Hóa", "Thừa Thiên Huế", "Tiền Giang", "TP Hồ Chí Minh", "Trà Vinh", "Tuyên Quang", "Vĩnh Long", "Vĩnh Phúc", "Yên Bái"
+        ];
+
+        const selectElement = document.getElementById('provinceSelect');
+
+        provinces.forEach(province => {
+            let option = document.createElement('option');
+            option.value = province;
+            option.text = province;
+            selectElement.appendChild(option);
+        });
+
+        const detailInput = document.getElementById('detailAddress');
+        const hiddenAddress = document.getElementById('fullAddress');
+
+        function updateFullAddress() {
+            const province = selectElement.value;
+            const detail = detailInput.value;
+            
+            if (detail && province) {
+                hiddenAddress.value = detail + ", " + province;
+            }
+        }
+
+        detailInput.addEventListener('input', updateFullAddress);
+        selectElement.addEventListener('change', updateFullAddress);
+    </script>
+}

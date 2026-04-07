@@ -1,0 +1,76 @@
+@model SV22T1020398.Models.Common.PagedResult<SV22T1020398.Models.Catalog.Product>
+@{
+    Layout = null;
+}
+@if (Model.DataItems.Any())
+{
+    @foreach (var item in Model.DataItems)
+    {
+        <form action="~/Order/AddToCart" method="post" class="border rounded p-2 mb-2 form-add-to-cart">
+            <input type="hidden" name="ProductID" value="@item.ProductID" />
+            <input type="hidden" name="ProductName" value="@item.ProductName" />
+            <input type="hidden" name="Unit" value="@item.Unit" />
+            <input type="hidden" name="Photo" value="@item.Photo" />
+
+            <strong><span class="text-primary">@item.ProductID</span> - @item.ProductName</strong>
+
+            <div class="row mt-2">
+                <div class="col-4">
+                    <img src="@(string.IsNullOrEmpty(item.Photo) ? Url.Content("~/images/products/no-image.png") : Url.Content($"~/images/products/{item.Photo}"))"
+                         class="img-fluid border" style="max-height:100px" />
+                </div>
+                <div class="col-8">
+                    <div class="row g-2">
+                        <div class="col-7">
+                            <label class="form-label mb-0 small">Giá</label>
+                            <input type="text"
+                                   class="form-control form-control-sm text-end money-input"
+                                   name="SalePrice"
+                                   value="@item.Price"
+                                   readonly />
+                        </div>
+                        <div class="col-5">
+                            <label class="form-label mb-0 small">SL</label>
+                            <input type="number"
+                                   name="Quantity"
+                                   min="1"
+                                   value="1"
+                                   class="form-control form-control-sm text-center" />
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-sm btn-outline-primary mt-2 w-100">
+                        <i class="bi bi-cart-plus"></i>
+                        Thêm vào giỏ
+                    </button>
+                </div>
+            </div>
+        </form>
+    }
+
+    @if (Model.PageCount > 1)
+    {
+        <ul class="pagination pagination-sm justify-content-between mb-0">
+            <li class="page-item @(Model.Page > 1 ? "" : "disabled")">
+                <a class="page-link" href="javascript:;" onclick="doSearchProduct(@(Model.Page - 1))">
+                    <i class="bi bi-chevron-left"></i>
+                </a>
+            </li>
+            <li class="page-item disabled">
+                <span class="page-link">Trang @Model.Page / @Model.PageCount</span>
+            </li>
+            <li class="page-item @(Model.Page < Model.PageCount ? "" : "disabled")">
+                <a class="page-link" href="javascript:;" onclick="doSearchProduct(@(Model.Page + 1))">
+                    <i class="bi bi-chevron-right"></i>
+                </a>
+            </li>
+        </ul>
+    }
+}
+else
+{
+    <div class="text-center text-muted py-3">
+        Không tìm thấy mặt hàng nào
+    </div>
+}
+

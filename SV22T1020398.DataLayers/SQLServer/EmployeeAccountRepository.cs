@@ -1,0 +1,48 @@
+﻿using Dapper;
+using SV22T1020398.DataLayers.Interfaces;
+using SV22T1020398.Models.Security;
+
+namespace SV22T1020398.DataLayers.SQLServer
+{
+    /// <summary>
+    /// Xử lý tài khoản của nhân viên
+    /// </summary>
+    public class EmployeeAccountRepository : BaseRepository, IUserAccountRepository
+    {
+        public EmployeeAccountRepository(string connectionString) : base(connectionString)
+        {
+        }
+
+        public async Task<UserAccount?> AuthorizeAsync(string userName, string password)
+        {
+            using var connection = GetConnection();
+            string sql = @"
+        SELECT 
+            CAST(EmployeeID AS VARCHAR) AS UserId,
+            Email AS UserName,
+            FullName AS DisplayName,
+            Email,
+            Photo,
+            RoleNames        -- ← lấy thật từ DB thay vì hardcode 'Employee'
+        FROM Employees 
+        WHERE Email = @Email AND Password = @Password AND IsWorking = 1";
+
+            var parameters = new { Email = userName, Password = password };
+            return await connection.QueryFirstOrDefaultAsync<UserAccount>(sql, parameters);
+        }
+
+        public async Task<bool> ChangePasswordAsync(string userName, string password)
+        {
+            using var connection = GetConnection();
+            string sql = @"
+                UPDATE Employees 
+                SET Password = @Password 
+                WHERE Email = @Email";
+
+            var parameters = new { Email = userName, Password = password };
+            int rowsAffected = await connection.ExecuteAsync(sql, parameters);
+
+            return rowsAffected > 0;
+        }
+    }
+}

@@ -1,0 +1,181 @@
+﻿@model SV22T1020398.Models.Catalog.Product
+@{
+    ViewBag.Title = Model.ProductID > 0 ? "Cập nhật mặt hàng" : "Thêm mặt hàng mới";
+}
+
+@section PageToolBar {
+    <div class="d-flex gap-2">
+        <button type="submit" form="formEdit" class="btn btn-primary shadow-sm">
+            <i class="bi bi-save2-fill me-1"></i> Lưu dữ liệu
+        </button>
+        <a href="~/Product" class="btn btn-outline-secondary shadow-sm">
+            <i class="bi bi-chevron-left me-1"></i> Quay lại danh sách
+        </a>
+    </div>
+}
+
+<div class="container-fluid px-0">
+    <form id="formEdit" action="~/Product/Save" method="post" enctype="multipart/form-data" class="needs-validation">
+        <input type="hidden" name="ProductID" value="@Model.ProductID" />
+        <input type="hidden" name="Photo" value="@Model.Photo" />
+
+        <div class="row">
+            <div class="col-lg-8">
+                <div class="card border-0 shadow-sm mb-4">
+                    <div class="card-header bg-white py-3">
+                        <h6 class="text-primary fw-bold mb-0">
+                            <i class="bi bi-info-circle-fill me-2"></i> Thông tin cơ bản
+                        </h6>
+                    </div>
+                    <div class="card-body">
+                        <div class="mb-4">
+                            <label class="form-label fw-semibold">Tên mặt hàng</label>
+                            <input type="text" class="form-control form-control-lg border-2 shadow-none"
+                                   name="ProductName" value="@Model.ProductName"
+                                   placeholder="Nhập tên sản phẩm..." autofocus />
+                            @Html.ValidationMessage("ProductName", "", new { @class = "text-danger small mt-1" })
+                        </div>
+
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold">Loại hàng</label>
+                                <select class="form-select border-2" name="CategoryID">
+                                    <option value="0">-- Chọn loại hàng --</option>
+                                    @foreach (var item in ViewBag.Categories)
+                                    {
+                                        <option value="@item.CategoryID" selected="@(item.CategoryID == Model.CategoryID)">@item.CategoryName</option>
+                                    }
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold">Nhà cung cấp</label>
+                                <select class="form-select border-2" name="SupplierID">
+                                    <option value="0">-- Chọn nhà cung cấp --</option>
+                                    @foreach (var item in ViewBag.Suppliers)
+                                    {
+                                        <option value="@item.SupplierID" selected="@(item.SupplierID == Model.SupplierID)">@item.SupplierName</option>
+                                    }
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold">Đơn vị tính</label>
+                                <input type="text" class="form-control border-2" name="Unit" value="@Model.Unit" placeholder="cái, hộp, kg..." />
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold">Giá bán</label>
+                                <div class="input-group">
+                                    <input type="number" class="form-control border-2" name="Price" value="@Model.Price.ToString("0")" min="0" />
+                                    <span class="input-group-text bg-light fw-bold text-muted border-2 border-start-0">VNĐ</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mt-4">
+                            <label class="form-label fw-semibold">Mô tả sản phẩm</label>
+                            <textarea class="form-control border-2" rows="5" name="ProductDescription" placeholder="Mô tả chi tiết...">@Model.ProductDescription</textarea>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-4">
+                <div class="card border-0 shadow-sm mb-4">
+                    <div class="card-header bg-white py-3">
+                        <h6 class="text-primary fw-bold mb-0"><i class="bi bi-image me-2"></i> Hình ảnh hiển thị</h6>
+                    </div>
+                    <div class="card-body text-center">
+                        <div class="image-upload-wrapper mb-3">
+                            <img id="imgPreview"
+                                 src="~/images/products/@(string.IsNullOrEmpty(Model.Photo) ? "nophoto.png" : Model.Photo)"
+                                 class="rounded border shadow-sm w-100 object-fit-cover"
+                                 style="max-height: 250px; cursor: pointer;"
+                                 onclick="document.getElementById('uploadPhoto').click()" />
+                        </div>
+                        <input type="file" id="uploadPhoto" name="uploadPhoto" class="d-none" accept="image/*"
+                               onchange="document.getElementById('imgPreview').src = window.URL.createObjectURL(this.files[0])" />
+                        <button type="button" class="btn btn-sm btn-outline-primary" onclick="document.getElementById('uploadPhoto').click()">
+                            <i class="bi bi-cloud-upload me-1"></i> Thay đổi ảnh
+                        </button>
+                    </div>
+                </div>
+
+                <div class="card border-0 shadow-sm">
+                    <div class="card-header bg-white py-3">
+                        <h6 class="text-primary fw-bold mb-0"><i class="bi bi-toggle-on me-2"></i> Thiết lập</h6>
+                    </div>
+                    <div class="card-body">
+                        <div class="form-check form-switch custom-switch p-0 d-flex align-items-center justify-content-between">
+                            <label class="form-label fw-semibold mb-0" for="IsSelling">Trạng thái kinh doanh</label>
+                            <div>
+                                <input class="form-check-input ms-0 mt-0" type="checkbox" name="IsSelling" value="true" @(Model.IsSelling ? "checked" : "") style="width: 3rem; height: 1.5rem;" />
+                                <input type="hidden" name="IsSelling" value="false" />
+                            </div>
+                        </div>
+                        <p class="text-muted small mt-2 mb-0 italic">
+                            Nếu tắt, mặt hàng sẽ không hiển thị trên website bán hàng.
+                        </p>
+                    </div>
+                </div>
+                
+                @if (!ViewData.ModelState.IsValid)
+                {
+                    <div class="alert alert-danger mt-3 py-2">
+                        <i class="bi bi-exclamation-triangle-fill me-2"></i> Kiểm tra lại dữ liệu nhập
+                    </div>
+                }
+            </div>
+        </div>
+    </form>
+
+    @if (Model.ProductID > 0)
+    {
+        <div class="mt-4 border-top pt-4">
+            <div class="row g-4">
+                <div class="col-md-6">
+                    <div class="h-100 p-4 bg-white rounded shadow-sm border border-light">
+                        <h5 class="mb-3 border-bottom pb-2">Thư viện ảnh phụ</h5>
+                        <partial name="ListPhotos" model="ViewBag.Photos" />
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="h-100 p-4 bg-white rounded shadow-sm border border-light">
+                        <h5 class="mb-3 border-bottom pb-2">Thông số kỹ thuật</h5>
+                        <partial name="ListAttributes" model="ViewBag.Attributes" />
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+<style>
+    .form-control:focus, .form-select:focus {
+        border-color: #0d6efd;
+        box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.1);
+    }
+
+    .object-fit-cover {
+        object-fit: cover;
+    }
+
+    .custom-switch .form-check-input {
+        cursor: pointer;
+    }
+
+    .card-header {
+        border-bottom: 1px solid rgba(0,0,0,0.05);
+    }
+    /* Hiệu ứng hover nhẹ cho card */
+    .card {
+        transition: transform 0.2s ease;
+    }
+    /* Đảm bảo border-2 không quá dày */
+    .border-2 {
+        border-width: 1px !important;
+        border-color: #dee2e6 !important;
+    }
+
+        .border-2:focus {
+            border-width: 2px !important;
+        }
+</style>

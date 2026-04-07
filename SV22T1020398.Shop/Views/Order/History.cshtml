@@ -1,0 +1,59 @@
+﻿@model List<SV22T1020398.Shop.Models.OrderHistoryViewModel>
+@{
+    ViewData["Title"] = "Lịch sử mua hàng";
+}
+
+<div class="container mt-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h3 class="text-secondary"><i class="fa fa-boxes"></i> Đơn hàng của tôi</h3>
+        <a href="/Product" class="btn btn-outline-primary">
+            <i class="fa fa-shopping-bag"></i> Tiếp tục mua sắm
+        </a>
+    </div>
+    <hr />
+
+    @if (Model == null || Model.Count == 0)
+    {
+        <div class="text-center py-5">
+            <i class="fa fa-file-invoice fa-4x text-muted mb-3"></i>
+            <h4 class="text-muted">Bạn chưa có đơn hàng nào!</h4>
+            <p class="text-muted">Hãy sắm cho mình những sản phẩm đầu tiên nhé.</p>
+        </div>
+    }
+    else
+    {
+        <div class="table-responsive bg-white p-3 shadow-sm rounded">
+            <table class="table table-hover align-middle">
+                <thead class="table-light">
+                    <tr>
+                        <th style="width: 100px;">Mã đơn</th>
+                        <th>Thời gian đặt</th>
+                        <th>Tổng thanh toán</th>
+                        <th>Trạng thái xử lý</th>
+                        <th style="width: 120px;">Thao tác</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td class="fw-bold">#@item.OrderID</td>
+                            <td>@item.OrderTime.ToString("dd/MM/yyyy HH:mm")</td>
+                            <td class="fw-bold text-danger">@item.TotalAmount.ToString("N0") đ</td>
+                            <td>
+                                <span class="badge @item.StatusBadgeClass fs-6 px-3 py-2">
+                                    @item.StatusName
+                                </span>
+                            </td>
+                            <td>
+                                <a href="/Order/Detail/@item.OrderID" class="btn btn-sm btn-outline-secondary">
+                                    <i class="fa fa-eye"></i> Xem chi tiết
+                                </a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>

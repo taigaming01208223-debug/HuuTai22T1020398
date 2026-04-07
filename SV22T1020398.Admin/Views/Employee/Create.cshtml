@@ -1,0 +1,87 @@
+﻿<div class="modal fade" id="createEmployeeModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header bg-primary text-white">
+                <h5 class="modal-title"><i class="fas fa-user-plus me-2"></i>Thêm nhân viên mới</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <form asp-action="Create" asp-controller="Employee" method="post" enctype="multipart/form-data">
+                @Html.AntiForgeryToken()
+                <div class="modal-body">
+                    <div class="row g-3">
+                        @* Họ tên *@
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold">Họ tên *</label>
+                            <input type="text" name="FullName" class="form-control" placeholder="Nhập đầy đủ họ tên" required />
+                        </div>
+
+                        @* Ngày sinh *@
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold">Ngày sinh</label>
+                            <input type="date" name="BirthDate" class="form-control" />
+                        </div>
+
+                        @* Email *@
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold">Email *</label>
+                            <input type="email" name="Email" class="form-control" placeholder="email@example.com" required />
+                        </div>
+
+                        @* Điện thoại *@
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold">Số điện thoại</label>
+                            <input type="tel" name="Phone" class="form-control" placeholder="Số điện thoại liên lạc" />
+                        </div>
+
+                        @* Mật khẩu *@
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold">Mật khẩu *</label>
+                            <input type="password" name="Password" class="form-control" placeholder="Tối thiểu 6 ký tự" required minlength="6" />
+                        </div>
+
+                        @* Quyền hạn *@
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold">Quyền hạn</label>
+                            <input type="text" name="RoleNames" class="form-control" placeholder="Ví dụ: employee, admin" />
+                        </div>
+
+                        @* Địa chỉ *@
+                        <div class="col-12">
+                            <label class="form-label fw-bold">Địa chỉ</label>
+                            <input type="text" name="Address" class="form-control" placeholder="Địa chỉ thường trú" />
+                        </div>
+
+                        @* Ảnh đại diện *@
+                        <div class="col-md-8">
+                            <label class="form-label fw-bold">Ảnh đại diện</label>
+                            <input type="file" name="uploadPhoto" class="form-control" accept="image/*" onchange="document.getElementById('create-photo-preview').src = window.URL.createObjectURL(this.files[0])" />
+                        </div>
+
+                        @* Trạng thái làm việc *@
+                        <div class="col-md-4 d-flex align-items-end pb-1">
+                            <div class="form-check form-switch mb-2">
+                                <input type="checkbox" name="IsWorking" value="true" class="form-check-input" id="create-working" checked />
+                                <label class="form-check-label fw-bold" for="create-working">Đang làm việc</label>
+                            </div>
+                        </div>
+
+                        @* Phần xem trước ảnh *@
+                        <div class="col-12">
+                            <div class="mt-2 text-center">
+                                <img id="create-photo-preview" src="/images/employees/nophoto.png"
+                                     class="rounded shadow-sm border"
+                                     style="width: 100px; height: 100px; object-fit: cover;" />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Hủy</button>
+                    <button type="submit" class="btn btn-primary shadow-sm">
+                        <i class="fas fa-save me-1"></i>Lưu nhân viên
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

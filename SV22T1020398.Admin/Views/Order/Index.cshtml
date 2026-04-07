@@ -1,0 +1,73 @@
+﻿﻿@{
+ViewBag.Title = "Quản lý Đơn hàng";
+}
+@section PageToolBar {
+    <a href="~/Order/Create" class="btn btn-primary">
+        <i class="bi bi-plus-circle me-1"></i>
+        Lập đơn hàng mới
+    </a>
+}
+<div class="card mb-3">
+    <div class="card-body">
+        <form id="formSearch"
+              method="get"
+              action="~/Order/Search"
+              data-target="searchResult"
+              onsubmit="paginationSearch(event, this, 1)">
+
+            <input type="hidden" name="@nameof(Model.PageSize)" value="@Model.PageSize" />
+
+            <div class="row g-2">
+                <div class="col-md-3">
+                    <label class="form-label">Trạng thái đơn hàng</label>
+                    <select name="@nameof(Model.Status)" class="form-select">
+                        <option value="0" selected="@(Model.Status == 0 ? "selected" : null)">-- Tất cả --</option>
+                        <option value="1" selected="@((int)Model.Status == 1 ? "selected" : null)">Đơn hàng mới (Chờ duyệt)</option>
+                        <option value="2" selected="@((int)Model.Status == 2 ? "selected" : null)">Đơn hàng đã duyệt</option>
+                        <option value="3" selected="@((int)Model.Status == 3 ? "selected" : null)">Đơn hàng đang giao</option>
+                        <option value="4" selected="@((int)Model.Status == 4 ? "selected" : null)">Đơn hàng đã hoàn tất</option>
+                        <option value="-1" selected="@((int)Model.Status == -1 ? "selected" : null)">Đơn hàng bị hủy</option>
+                        <option value="-2" selected="@((int)Model.Status == -2 ? "selected" : null)">Đơn hàng bị từ chối</option>
+                    </select>
+                </div>
+
+                <div class="col-md-4">
+                    <label class="form-label">Thời gian lập đơn hàng</label>
+                    <div class="input-group">
+                        <input type="date" name="@nameof(Model.DateFrom)" class="form-control"
+                               value="@Model.DateFrom?.ToString("yyyy-MM-dd")" />
+                        <span class="input-group-text">-</span>
+                        <input type="date" name="@nameof(Model.DateTo)" class="form-control"
+                               value="@Model.DateTo?.ToString("yyyy-MM-dd")" />
+                    </div>
+                </div>
+
+                <div class="col-md-5">
+                    <label class="form-label">Tên khách hàng</label>
+                    <div class="input-group">
+                        <input type="text"
+                               name="@nameof(Model.SearchValue)"
+                               class="form-control"
+                               value="@Model.SearchValue"
+                               placeholder="Tên khách hàng, tên nhân viên, tỉnh thành..." autofocus />
+
+                        <button type="submit" class="btn btn-info d-flex align-items-center">
+                            <i class="bi bi-search me-1"></i> Tìm kiếm
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div id="searchResult">
+</div>
+
+@section Scripts {
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            paginationSearch(null, document.getElementById("formSearch"), 1);
+        });
+    </script>
+}

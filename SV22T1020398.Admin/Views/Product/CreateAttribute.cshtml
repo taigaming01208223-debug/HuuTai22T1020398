@@ -1,0 +1,133 @@
+﻿@model SV22T1020398.Models.Catalog.ProductAttribute
+@{
+    ViewBag.Title = "Bổ sung thuộc tính";
+}
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-xl-6 col-lg-8">
+            <div class="mb-4 ps-2">
+                <h2 class="fw-bold text-dark mb-1">Thêm thuộc tính</h2>
+                <p class="text-muted small text-uppercase fw-semibold" style="letter-spacing: 1px;">Sản phẩm: <span class="text-primary">#@Model.ProductID</span></p>
+            </div>
+
+            <div class="card border-0 shadow-lg rounded-5 overflow-hidden">
+                <div class="bg-primary" style="height: 6px;"></div>
+                
+                <div class="card-body p-4 p-md-5">
+                    <form action="~/Product/SaveAttribute" method="post">
+                        <input type="hidden" name="@nameof(Model.ProductID)" value="@Model.ProductID" />
+                        <input type="hidden" name="@nameof(Model.AttributeID)" value="0" />
+
+                        <div class="form-group-custom mb-4">
+                            <label class="form-label fw-bold mb-2">Tên thuộc tính</label>
+                            <input type="text"
+                                   class="form-control custom-input py-3 px-4"
+                                   name="@nameof(Model.AttributeName)"
+                                   value="@Model.AttributeName"
+                                   placeholder=""
+                                   required autofocus>
+                            @Html.ValidationMessage(nameof(Model.AttributeName), "", new { @class = "text-danger x-small mt-1" })
+                        </div>
+
+                        <div class="form-group-custom mb-4">
+                            <label class="form-label fw-bold mb-2">Giá trị</label>
+                            <input type="text"
+                                   class="form-control custom-input py-3 px-4"
+                                   name="@nameof(Model.AttributeValue)"
+                                   value="@Model.AttributeValue"
+                                   placeholder=""
+                                   required>
+                            @Html.ValidationMessage(nameof(Model.AttributeValue), "", new { @class = "text-danger x-small mt-1" })
+                        </div>
+
+                        <div class="row align-items-center mb-5">
+                            <div class="col-7">
+                                <label class="form-label fw-bold mb-0">Thứ tự ưu tiên</label>
+                                <p class="text-muted small mb-0">Số nhỏ sẽ hiện lên trước</p>
+                            </div>
+                            <div class="col-5 text-end">
+                                <input type="number"
+                                       class="form-control custom-input text-center py-2 fw-bold"
+                                       name="@nameof(Model.DisplayOrder)"
+                                       value="@Model.DisplayOrder"
+                                       min="1"
+                                       style="width: 100px; display: inline-block;">
+                            </div>
+                        </div>
+
+                        <div class="row g-3">
+                            <div class="col-sm-8">
+                                <button type="submit" class="btn btn-primary w-100 py-3 rounded-4 fw-bold shadow-sm">
+                                    <i class="fas fa-plus-circle me-2"></i> Xác nhận lưu lại
+                                </button>
+                            </div>
+                            <div class="col-sm-4">
+                                <a href="~/Product/Edit/@Model.ProductID#attributes" class="btn btn-light w-100 py-3 rounded-4 fw-semibold border">
+                                    Hủy
+                                </a>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            
+            <div class="mt-4 text-center">
+                <p class="text-muted small">Mọi thay đổi sẽ được cập nhật ngay lập tức trên hệ thống.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    /* Nền trang nhạt hơn để Card nổi bật */
+    body {
+        background-color: #f4f7fa;
+    }
+
+    /* Bo góc cực đại cho Card */
+    .rounded-5 {
+        border-radius: 2rem !important;
+    }
+
+    /* Tùy chỉnh Input cực sạch */
+    .custom-input {
+        background-color: #f8f9fa;
+        border: 2px solid transparent;
+        border-radius: 1rem;
+        transition: all 0.2s ease-in-out;
+        font-size: 1rem;
+    }
+
+        .custom-input:focus {
+            background-color: #fff;
+            border-color: #0d6efd;
+            box-shadow: 0 5px 15px rgba(13, 110, 253, 0.1);
+            color: #000;
+        }
+
+    /* Font size cực nhỏ cho báo lỗi */
+    .x-small {
+        font-size: 0.75rem;
+    }
+
+    /* Hiệu ứng cho nút bấm */
+    .btn {
+        transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+    
+    .btn-primary:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 20px rgba(13, 110, 253, 0.2) !important;
+    }
+
+    .btn-light:hover {
+        background-color: #eee;
+    }
+
+    /* Loại bỏ mũi tên mặc định của input number */
+    input[type=number]::-webkit-inner-spin-button,
+    input[type=number]::-webkit-outer-spin-button {
+        opacity: 1;
+    }
+</style>

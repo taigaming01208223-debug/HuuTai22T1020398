@@ -1,0 +1,103 @@
+﻿@using Microsoft.Data.SqlClient
+@{
+    // MẸO: Tự kết nối DB lấy danh sách loại hàng ngay tại View
+    string connectionString = "Server=.;Database=LiteCommerceDB;Trusted_Connection=True;TrustServerCertificate=True;";
+    var categories = new List<dynamic>();
+
+    using (var connection = new SqlConnection(connectionString))
+    {
+        connection.Open();
+        string sql = "SELECT CategoryID, CategoryName FROM Categories";
+        using (var command = new SqlCommand(sql, connection))
+        {
+            using (var reader = command.ExecuteReader())
+            {
+                while (reader.Read())
+                {
+                    categories.Add(new
+                    {
+                        CategoryID = reader["CategoryID"],
+                        CategoryName = reader["CategoryName"].ToString()
+                    });
+                }
+            }
+        }
+    }
+}
+
+<header class="bg-dark text-white py-3">
+    <div class="container d-flex justify-content-between align-items-center">
+        
+        <div class="d-flex align-items-center">
+            <a href="/" class="text-white text-decoration-none fs-3 fw-bold me-4">Shop HuuTai</a>
+            
+            <a href="/" class="text-white text-decoration-none me-3 hover-link">
+                <i class="fa fa-home"></i> Trang chủ
+            </a>
+
+            <div class="dropdown">
+                <a class="text-white text-decoration-none dropdown-toggle hover-link" href="#" id="categoryDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                    <i class="fa fa-list"></i> Danh mục
+                </a>
+                <ul class="dropdown-menu shadow" aria-labelledby="categoryDropdown">
+                    <li>
+                        <a class="dropdown-item fw-bold text-primary" href="/Product">Tất cả sản phẩm</a>
+                    </li>
+                    <li><hr class="dropdown-divider"></li>
+                    
+                    @foreach (var cat in categories)
+                    {
+                        <li>
+                            <a class="dropdown-item" href="/Product/Index?categoryId=@cat.CategoryID">
+                                @cat.CategoryName
+                            </a>
+                        </li>
+                    }
+                </ul>
+            </div>
+        </div>
+        
+        <div class="flex-grow-1 mx-4 d-none d-md-block">
+            <form action="/Product/Index" method="get" class="d-flex">
+                <input type="text" name="searchValue" class="form-control me-2" placeholder="Tìm kiếm sản phẩm...">
+                <button class="btn btn-warning" type="submit"><i class="fa fa-search"></i></button>
+            </form>
+        </div>
+
+        <div class="d-flex align-items-center">
+            <a href="/Cart" class="text-white me-4 text-decoration-none hover-link">
+                <i class="fa fa-shopping-cart"></i> Giỏ hàng
+            </a>
+
+            <div class="dropdown">
+                @if (User.Identity != null && User.Identity.IsAuthenticated)
+                {
+                    <a class="text-white text-decoration-none dropdown-toggle hover-link" href="#" id="userDropdown" role="button" data-bs-toggle="dropdown">
+                        <i class="fa fa-user-circle"></i> @User.Identity.Name
+                    </a>
+                    <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="userDropdown">
+                        <li><a class="dropdown-item" href="/Account/Profile"><i class="fa fa-id-card me-2"></i>Thông tin cá nhân</a></li>
+                        <li><a class="dropdown-item" href="/Order/History"><i class="fa fa-shopping-basket me-2"></i>Đơn hàng của tôi</a></li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li><a class="dropdown-item text-danger" href="/Account/Logout"><i class="fa fa-sign-out-alt me-2"></i>Đăng xuất</a></li>
+                    </ul>
+                }
+                else
+                {
+                    <div class="text-white">
+                        <a href="/Account/Login" class="text-white text-decoration-none me-2 hover-link">Đăng nhập</a>
+                        <span class="text-muted">|</span>
+                        <a href="/Account/Register" class="text-white text-decoration-none ms-2 hover-link">Đăng ký</a>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</header>
+
+<style>
+    .hover-link:hover {
+        color: #ffc107 !important; /* Đổi màu vàng khi rê chuột vào */
+        transition: 0.3s;
+    }
+</style>
